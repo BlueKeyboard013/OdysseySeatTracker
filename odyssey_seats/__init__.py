@@ -1,0 +1,1 @@
+"""AMC seat availability monitor."""

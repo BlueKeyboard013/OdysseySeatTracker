@@ -1,0 +1,12 @@
+[project]
+name = "odyssey-seats"
+version = "1.0.0"
+description = "Notify when desirable seats open for The Odyssey at AMC Metreon 16"
+requires-python = ">=3.9"
+dependencies = ["playwright>=1.40,<2"]
+
+[project.scripts]
+odyssey-seats = "odyssey_seats.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["odyssey_seats*"]
