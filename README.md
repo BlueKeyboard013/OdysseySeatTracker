@@ -31,6 +31,18 @@ caffeinate -i python3 -m odyssey_seats.cli
 Leave that Terminal window open. Press `Control-C` to stop it. On macOS, alerts
 appear in Notification Center through `osascript`.
 
+## Getting alerts on your phone
+
+Set `NOTIFY_WEBHOOK_URL` in `.env` to `https://ntfy.sh/<your-topic>` (see
+`.env.example` for a template), then on your phone:
+
+1. Install the [ntfy app](https://ntfy.sh/) (iOS or Android).
+2. Add a subscription for the exact same topic name (no `https://ntfy.sh/` prefix).
+
+Anyone who knows the topic name can read it, so use a long random one, not
+something guessable like `odyssey-seats`. Tapping the phone notification opens
+the seat's purchase page directly.
+
 ## If AMC asks you to verify the browser
 
 Change this line in `.env`:
@@ -56,7 +68,7 @@ seat state.
 | `BROWSER_EXECUTABLE` | Installed Google Chrome | Browser used for public pages |
 | `HEADLESS` | `true` | Run Chrome without visible windows |
 | `MACOS_NOTIFICATIONS` | `true` on macOS | Native desktop notification |
-| `NOTIFY_WEBHOOK_URL` | empty | Optional JSON webhook (`title`, `message`, `url`) |
+| `NOTIFY_WEBHOOK_URL` | empty | Optional webhook. A `ntfy.sh` URL gets ntfy's push format (tap opens the seat link); any other URL gets a generic JSON POST of `title`, `message`, `url` |
 | `NOTIFY_ON_START` | `false` | Alert for existing seats on the first scan |
 
 Delete `.data/state.json` to reset the baseline.
